@@ -10,7 +10,13 @@ export default defineConfig({
   site: "https://www.jakehayes.net",
   integrations: [mdx(), sitemap(), react()],
   output: "server",
-  adapter: netlify(),
+  adapter: netlify({
+    devFeatures: {
+      environmentVariables: false,
+      images: true,
+      edgeFunctions: false,
+    },
+  }),
   prefetch: true,
   redirects: {
     "/apps/gymclock": "/apps/gym-clock",
